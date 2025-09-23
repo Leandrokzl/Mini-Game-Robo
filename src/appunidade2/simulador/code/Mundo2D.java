@@ -9,8 +9,8 @@ package appunidade2.simulador.code;
  * @author Leandro
  */
 public class Mundo2D {
-    final int DIM_X;
-    final int DIM_Y;
+    public final int DIM_X;
+    public final int DIM_Y;
     
     public Mundo2D(int dimX, int dimY){
         this.DIM_X = dimX;

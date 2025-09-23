@@ -3,26 +3,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package appunidade2.simulador.code;
-
+import java.util.Objects;
 /**
  *
  * @author Leandro
  */
 public class Robo {
-    float posicaoX;
-    float posicaoY;
+    private float posicaoX;
+    private float posicaoY;
     
-    int orientacao;
-    static final int FRENTE = 0;
-    static final int ATRAS = 1;
-    static final int ESQUERDA = 2;
-    static final int DIREITA = 3;
+    private int orientacao;
+    public static final int FRENTE = 0;
+    public static final int ATRAS = 1;
+    public static final int ESQUERDA = 2;
+    public static final int DIREITA = 3;
     
-    final String nome;
-    final float peso;
-    final float velocidadeMax = 5;
-    final float pesoCargaMax= 20;
-    final String tipoTracao = "esteira";
+    private final String nome;
+    private final float peso;
+    private final float velocidadeMax = 5;
+    private final float pesoCargaMax= 20;
+    private final String tipoTracao = "esteira";
     
     public void setOrientacao(char tecla){
         if(tecla == 'w'){
@@ -90,5 +90,28 @@ public class Robo {
     }
     public void printPos(){
         Utils.log("(x, y) = (" + posicaoX + ", " + posicaoY + ")");
+    }
+    public float getPosicaoX(){
+         return posicaoX;
+    }
+    public float getPosicaoY(){
+         return posicaoY;
+    }
+    public int getOrientacao() {
+        return orientacao;
+    }
+    @Override
+    public String toString() {
+        return "Robo{" + "posicaoX=" + posicaoX + ", posicaoY=" + posicaoY +
+                ", orientacao=" + orientacao + '}';
+    }
+     @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Robo){
+            Robo robo = (Robo)obj;
+            return this.nome.equals(robo.nome);
+        } else {
+            return false;
+        }
     }
 }
